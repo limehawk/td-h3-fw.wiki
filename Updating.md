@@ -6,6 +6,7 @@
 |---|---|
 | Get the flasher | Download the one for your computer from the newest release: the firmware is inside it ([below](#get-the-flasher)) |
 | Flash the first time (radio still on TIDRADIO's firmware) | Open the flasher, then switch the radio off, hold **PTT** and switch it on, let go after 2 s |
+| Update to the newest release | `tdh3 update`: fetches the newest flasher, checks it, then flashes ([below](#updating-with-tdh3-update)) |
 | Flash new firmware | Radio on with REMOTE on: open the flasher, then press and hold **PTT** when it says so; let go at **flash mode** |
 | Flash with the radio off (or REMOTE off) | `tdh3 flash`, then switch the radio off, hold **PTT** and switch it on, let go after 2 s |
 | Flash the receive-only build | `tdh3 flash --rx` |
@@ -16,6 +17,7 @@
 | `no answer from flash mode` | Switch off, hold **PTT**, switch on again |
 | Check the version afterwards | **MENU**, **5** **0** (VERSION) |
 | Back up the radio first | **MENU**, **4** **4** (PC LINK), **MENU**, then `tdh3 eeprom backup my-radio-backup.bin` |
+| Put every setting back to its default | **MENU**, **4** **4** (PC LINK), **MENU**, then `tdh3 reset` ([below](#putting-the-settings-back-to-defaults)) |
 | Copy channels from another radio | [Channels and scanning](Channels-and-Scanning#copy-channels-from-another-radio): `tdh3 channels copy FILE` |
 | Go back to TIDRADIO's firmware | `tdh3 firmware flash H3_250317.BIN` ([below](#going-back-to-tidradios-firmware)) |
 | `refusing v0.55.2-3: not a release` | That build isn't a numbered release: flash a release, or add `--force` for a test build |
@@ -163,6 +165,65 @@ answer over the cable (REMOTE off): check MENU → VERSION (item 50) yourself.
 
 Unplug the USB cable when you're done listening: plugged into a computer it puts noise on the
 receiver and weak stations cut out.
+
+## Updating with `tdh3 update`
+
+Once you have the flasher, it can fetch the next release by itself, so you don't have to download
+it again. It needs the internet.
+
+1. Plug the radio in and leave it on with REMOTE on, as in [Flash](#flash), step 1.
+2. In a terminal in the flasher's folder, type `tdh3 update` (`.\tdh3-windows.exe update` on
+   Windows, `./tdh3-macos-apple update` on an Apple-chip Mac, and so on).
+3. It asks GitHub which release is the newest. If your flasher is that release, it says
+   **up to date** and stops: there's nothing to do.
+4. Otherwise it downloads the newest flasher for your computer and checks it. Every release is
+   signed, and the flasher checks that signature and the download's checksum before it changes
+   anything: a download that is damaged or was changed by someone else is refused, and your
+   flasher stays as it was.
+5. The new flasher takes the old one's place, under the same name, and flashes the firmware it
+   carries. From here it's [Flash](#flash), step 3: press and hold **PTT** when it says so.
+
+`tdh3 update --no-flash` only replaces the flasher; flash later with `tdh3 flash`. With several
+radio cables, `-p` picks one, as for flashing: `tdh3 -p COM4 update`.
+
+What it may say:
+
+- **up to date**: you have the newest release.
+- **built from source**: a flasher you built yourself never counts as up to date, so it fetches
+  the newest release's.
+- **isn't signed** or **doesn't match its checksum**: the download wasn't the release's own file.
+  Nothing was changed; try again later, or download the flasher as in [Get the flasher](#get-the-flasher).
+- **can't replace**: the flasher is in a folder you can't write to. Move it to a folder of your own
+  (your Downloads folder) and run it from there, or download the new one yourself.
+- **Unknown command "update"**: your flasher is older than this command. Download the new one once,
+  as in [Get the flasher](#get-the-flasher).
+
+On Windows the old flasher stays beside the new one as `tdh3.old.exe` until you next open the
+flasher, which deletes it.
+
+## Putting the settings back to defaults
+
+`tdh3 reset` puts every menu setting back the way it was when the firmware was new, with slots
+A and B on your first two channels. Your memory channels and FM radio presets stay. The radio's factory
+transmit calibration is never touched. Flashing doesn't do this: it keeps your settings.
+
+1. Switch the radio on and plug it into the computer with its USB-C cable.
+2. On the radio: press **MENU**, type **4** **4** (PC LINK), press **MENU**. The screen says
+   *waiting for computer*.
+3. On the computer, in a terminal in the flasher's folder:
+   ```bash
+   tdh3 reset
+   ```
+   It shows what it will reset and what it keeps, then waits. Press **Enter**.
+4. The radio restarts by itself and comes back on its home screen with every setting at its
+   default. The last line on the computer says *the radio restarted with every default*.
+
+If it says *the radio didn't answer*, the radio isn't in PC LINK: do step 2 again and rerun.
+If it says *switch the radio off and on now, without pressing V/M*, the radio has older firmware
+that doesn't restart by itself: switch it off and on, without pressing **V/M** first (V/M would
+save the old settings back).
+
+To empty the channel list too, so the radio starts completely fresh: `tdh3 reset --channels`.
 
 ## Going back to TIDRADIO's firmware
 
