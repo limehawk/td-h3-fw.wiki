@@ -24,10 +24,11 @@ Both slots are laid out the same way, under a status bar. The meter sits between
 1. **Slot letter.** The selected slot's letter sits in a lit block.
 2. **Name.** The memory channel's name, or the band (`2M`, `70CM`) in frequency (VFO) mode.
 3. **Memory number.** `M20` is memory channel 20; a `*` in front means it's on the scan list.
-   `VFO` in frequency mode.
-4. **Frequency** in MHz. Green while a signal is coming through, red while transmitting. Digits
-   below 1 kHz show small after it: GMRS channel 1 reads `462.562` with a small `5` (462.5625 MHz).
-   In USB the last two digits are always there.
+   `VFO` in frequency mode. With MENU → DIGITS on CLASSIC it sits left of the frequency instead.
+4. **Frequency** in MHz. Green while a signal is coming through, red while transmitting. MENU →
+   DIGITS picks how the numbers look: ARCADE (here), LCD or CLASSIC. Digits
+   below 1 kHz always show small after it: GMRS channel 1 reads `462.562` with a small `50`
+   (462.5625 MHz), and 146.520 MHz reads `146.520` with a small `00`.
 5. **Mode, power and shift**: `FM`, `AM` (aircraft) or `USB` ([SSB](#listening-to-ssb), with just `RXONLY` after it); transmit power `HIGH`, `MID`, `LOW` or
    `ULOW` (ultra-low); the repeater shift, `-0.6` (transmit 0.6 MHz below) or `+5` (5 MHz above), nothing
    when simplex, or `TXLOCK` / `RXONLY` when the channel can't transmit. In frequency mode with
@@ -47,9 +48,11 @@ Both slots are laid out the same way, under a status bar. The meter sits between
 9. **Signal meter**: one bar across the screen, filling to the right as the signal gets stronger.
     Dim amber while it's just noise (in the theme's own colour: dim red in NIGHT RED); green once the
     squelch opens on a real signal, however strong, and then the rest of the bar takes the same dark
-    green as the slot you're hearing. With the squelch at S1-S9 it stays dim until the
-    signal reaches that S-unit, and a thin white line marks that level, so you can see how far over it
-    a station is.
+    green as the slot you're hearing, which runs right up to the bar with no dark line between. With
+    the squelch at S1-S9 it stays dim until the signal reaches that S-unit, and a thin white line marks
+    that level, so you can see how far over it a station is. The reading changes three times a second,
+    slow enough to read on a signal that flutters; a new channel's reading shows at once, and so does the
+    squelch opening or closing.
 10. **Signal strength**, twice, inside the bar: in S-units at the left, `S0` to `S9`, then `S9+10` and
     so on (dB over S9), and in dBm at the right (`-102dBm`: the closer to zero, the stronger; -120 is a
     whisper, -60 is very strong).
