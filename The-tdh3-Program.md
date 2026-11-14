@@ -12,8 +12,13 @@ manages its channels and settings, and lets a computer see its screen and press 
 | See my channels | `tdh3 channels list` | PC LINK |
 | Change channels | `tdh3 channels set 88-94 --power low` | PC LINK |
 | Back up the radio | `tdh3 eeprom backup my-radio.bin` | PC LINK |
+| Put a whole backup back | `tdh3 restore my-radio.bin` | PC LINK |
+| See the backups I have | `tdh3 backups` | Nothing |
+| See what changed since a backup | `tdh3 diff my-radio.bin` | PC LINK |
 | Put my channels back from a backup | `tdh3 channels copy my-radio.bin` | PC LINK |
 | Put my settings back from a backup | `tdh3 settings restore my-radio.bin` | PC LINK |
+| See all my settings | `tdh3 settings show` | PC LINK |
+| Change one setting | `tdh3 settings set POWER HIGH` | PC LINK |
 | See what the radio shows | `tdh3 remote screen` | REMOTE on |
 | Let an AI assistant use it | Paste the [prompt below](#using-it-with-an-ai-assistant) | REMOTE on |
 
@@ -32,8 +37,8 @@ type `.\tdh3.exe` on Windows and `./tdh3` on a Mac or Linux. See [Updating the f
 **Several radios plugged in?** Add `-p` and the port, like `-p /dev/ttyUSB1` or `-p COM5`. With one
 cable, `tdh3` finds it by itself.
 
-**Commands that change the radio ask first.** `tdh3 reset`, `tdh3 settings restore` and
-`tdh3 channels copy` show what they will do and wait for **Enter**; **Ctrl-C** stops. In a script,
+**Commands that change the radio ask first.** `tdh3 restore`, `tdh3 reset`, `tdh3 settings restore`
+and `tdh3 channels copy` show what they will do and wait for **Enter**; **Ctrl-C** stops. In a script,
 `--yes` (or `-y`) skips the question.
 
 **Every command explains itself.** `tdh3 --help` lists them, and `tdh3 channels set --help` shows
@@ -67,8 +72,12 @@ isn't needed for an update, but make one before you change a lot at once.
 
 | Command | What it does | Radio needs |
 |---|---|---|
-| `tdh3 eeprom backup FILE.bin` | Saves a backup to `FILE.bin`. It only reads: nothing on the radio changes. | PC LINK |
+| `tdh3 eeprom backup FILE.bin` | Saves a backup to `FILE.bin`. It only reads: nothing on the radio changes. Leave out the name to save it in `backups`, named by the date and time. It never replaces a file already there; `--force` does. | PC LINK |
+| `tdh3 backups` | Lists the backups in the `backups` folder: when each was made, `td-h3-fw` if it holds this firmware's settings, and how many channels. | Nothing |
+| `tdh3 diff A.bin B.bin` | Shows what differs between two backups: channels, FM presets, settings, CALL ID, DTMF codes. It only reads. | Nothing |
+| `tdh3 diff A.bin` | The same between a backup and the radio: what changed on the radio since the backup. | PC LINK |
 | `tdh3 channels list --file FILE.bin` | Shows the channels in a backup. `channels export --file FILE.bin` saves them as a CSV. | Nothing |
+| `tdh3 restore FILE.bin` | Puts the whole backup back: channels, FM presets, settings, CALL ID and DTMF codes. Never the calibration. | PC LINK |
 | `tdh3 channels copy FILE.bin` | Puts the channels from a backup back (or onto another radio). `--fm=false` keeps this radio's FM presets. | PC LINK |
 | `tdh3 settings restore FILE.bin` | Puts the settings from a backup back (or onto another radio). The channels and calibration on the radio stay. | PC LINK |
 | `tdh3 reset` | Every setting back to its default. The channels stay; `--channels` empties them too. | PC LINK |
@@ -84,25 +93,81 @@ isn't needed for an update, but make one before you change a lot at once.
    It says *saved* with the file's name. Press **V/M** on the radio to leave PC LINK.
 
 The file goes in the folder the terminal is in, under the name you typed. Give a new name each
-time (`my-radio-june.bin`, say): a file with the same name is replaced without asking. To keep
-backups in a folder, make the folder first, then type its name: `tdh3 eeprom backup old/my-radio.bin`.
+time (`my-radio-june.bin`, say): if a file with that name is already there, it says so and saves
+nothing (add `--force` to replace it). To keep backups in a folder, make the folder first, then
+type its name: `tdh3 eeprom backup old/my-radio.bin`. Leave out the name, `tdh3 eeprom backup`,
+and it goes in the `backups` folder named by the date and time, like the
+[backups tdh3 makes by itself](#backups-tdh3-makes-by-itself).
 It also works on a radio with TIDRADIO's own firmware, without PC LINK.
 
 ### Backups tdh3 makes by itself
 
-These commands save the whole radio first, before they write anything:
-`tdh3 channels set`, `move`, `clear`, `lock`, `unlock` and `copy`.
+Every command that writes to the radio saves the whole radio first, before it writes anything:
+`tdh3 channels import`, `set`, `move`, `clear`, `lock`, `unlock` and `copy`, `tdh3 reset` and
+`tdh3 settings restore`.
 The file goes in a folder called `backups` inside the folder the terminal is in (it's made if it
 isn't there), named with the date and time: `backups/td-h3-20261114-153012.bin` was made on
-14 November 2026 at 15:30:12. The command prints the name when it's done. These files are ordinary
-backups: everything below works with them.
+14 November 2026 at 15:30:12. Two in the same second get `-2`, `-3` after the time, so a backup is
+never replaced. The command prints the name. These files are ordinary backups: everything below
+works with them.
 
-`tdh3 channels import`, `tdh3 reset` and `tdh3 settings restore` **don't** save one. Run
-`tdh3 eeprom backup` before them if you might want things back.
+`tdh3 backups` lists them, oldest first:
+
+```text
+┌─────────────────────────────────┬───────────────────┬────────┬────────┐
+│File                             │Made               │Firmware│Channels│
+├─────────────────────────────────┼───────────────────┼────────┼────────┤
+│backups/td-h3-20261101-090412.bin│2026-11-01 09:04:12│td-h3-fw│42      │
+│backups/td-h3-20261114-153012.bin│2026-11-14 15:30:12│td-h3-fw│44      │
+└─────────────────────────────────┴───────────────────┴────────┴────────┘
+```
+
+*Firmware* says `td-h3-fw` when the backup holds this firmware's settings, and `-` when it doesn't
+(a backup from TIDRADIO's firmware, say). A backup never records the version number.
+
+### Comparing backups
+
+`tdh3 diff` shows what differs between two backups, from the first to the second:
+
+```bash
+tdh3 diff backups/td-h3-20261101-090412.bin my-radio.bin
+```
+
+```text
+from       td-h3-20261101-090412.bin
+to         my-radio.bin
+
+channels
+  3   removed (was CALL     146.52000)
+  12  added: RPTR     146.94000
+  7   name HIKE -> TRAIL, power Low -> High
+
+settings
+  POWER    LOW -> HIGH
+  CALL ID  OFF -> N0CALL
+```
+
+Each channel line is its number, then what changed. Settings go by their menu name, with the value
+as the radio shows it. Give it one backup and it compares that with the radio (in PC LINK): what
+changed since the backup was made. It only reads; nothing on the radio changes.
 
 ### Putting a backup back
 
-Radio in PC LINK, then either or both:
+Radio in PC LINK, then:
+
+```bash
+tdh3 restore my-radio.bin
+```
+
+It reads the radio and lists what will change: the channels it adds, removes and changes (by
+number), the FM radio presets, the settings by their menu name, the CALL ID and each stored DTMF
+code, old value then new. For every detail first, run `tdh3 diff my-radio.bin`. Press **Enter** to go on, or **Ctrl-C** to stop with nothing written. It saves the whole radio
+first ([Backups tdh3 makes by itself](#backups-tdh3-makes-by-itself)), puts back everything in the
+list, and reads it back to check. If the settings changed, the radio restarts by itself with them.
+It works with a backup from another TD-H3 too, and refuses a backup that holds no settings of this
+firmware (one made on TIDRADIO's firmware, say).
+
+To put back only a part:
 
 ```bash
 tdh3 channels copy my-radio.bin
@@ -113,13 +178,11 @@ tdh3 settings restore my-radio.bin
 and the 25 FM radio presets, and replaces whatever channels the radio has now. It refuses a backup
 with no channels in it. `settings restore` puts back every menu setting and what slots A and B were
 tuned to; the radio restarts by itself with them. Each shows what it will do and waits for
-**Enter**, and reads back what it wrote to check it. Both work with a backup from another TD-H3.
+**Enter**, and reads back what it wrote to check it. Neither puts back the CALL ID or the DTMF
+codes: only `tdh3 restore` does.
 
-What a backup never puts back:
-
-- **The calibration.** Each radio's factory calibration is its own, so `tdh3` never writes it, not
-  even from that radio's own backup.
-- **The CALL ID and the stored DTMF codes.** Set them again on the radio, in the menu.
+What a backup never puts back is **the calibration**. Each radio's factory calibration is its own,
+so `tdh3` never writes it, not even from that radio's own backup.
 
 More: [Saving and restoring your settings](Updating#saving-and-restoring-your-settings),
 [Putting the settings back to defaults](Updating#putting-the-settings-back-to-defaults),
@@ -131,20 +194,53 @@ More: [Saving and restoring your settings](Updating#saving-and-restoring-your-se
 |---|---|---|
 | `tdh3 channels list` | Shows your channels. `--slots 1-20` for some; `--file FILE.bin` reads a backup instead. | PC LINK, or `--file` |
 | `tdh3 channels export FILE.csv` | Saves them as a CHIRP CSV you can edit. `--slots` and `--file` as for `list`. | PC LINK, or `--file` |
-| `tdh3 channels import FILE.csv` | Loads a CHIRP CSV. `--dry-run` only shows what it would do; `--clear` empties channels not in the file. It saves no backup: run `tdh3 eeprom backup` first. | PC LINK |
+| `tdh3 channels import FILE.csv` | Loads a CHIRP CSV. `--dry-run` only shows what it would do; `--clear` empties channels not in the file. | PC LINK |
 | `tdh3 channels set CHANNELS` | Changes only what you give: `--name`, `--power`, `--bw`, `--rx`, `--duplex`, `--offset`, `--tone`, `--rx-tone`, `--tx-tone`, `--groups`, `--scan`. | PC LINK |
 | `tdh3 channels move FROM TO` | Moves a channel to an empty number. | PC LINK |
 | `tdh3 channels clear CHANNELS` | Empties channels. | PC LINK |
 | `tdh3 channels lock CHANNELS` | Stops channels ever transmitting. `unlock` makes them simplex again. | PC LINK |
 | `tdh3 channels copy FILE.bin` | Copies the whole channel list from a backup, this radio's or another's. `--fm=false` keeps this radio's FM presets. | PC LINK |
 
-`CHANNELS` can be a list and ranges, like `1-39,41,88-94`. `set`, `move`, `clear`, `lock`, `unlock`
-and `copy` save a backup first ([Backups tdh3 makes by itself](#backups-tdh3-makes-by-itself)). More:
+`CHANNELS` can be a list and ranges, like `1-39,41,88-94`. Every command here that writes to the
+radio saves a backup first ([Backups tdh3 makes by itself](#backups-tdh3-makes-by-itself)). More:
 [Changing channels from the computer](Channels-and-Scanning#changing-channels-from-the-computer).
 
 ![tdh3 channels list](img/term-channels.png)
 
 ![Every option of tdh3 channels set](img/term-set.png)
+
+## Settings
+
+| Command | What it does | Radio needs |
+|---|---|---|
+| `tdh3 settings show` | Lists every menu setting by its number and name, with its value as the menu shows it. `--file FILE.bin` reads a backup instead. It only reads. | PC LINK, or `--file` |
+| `tdh3 settings set NAME VALUE` | Changes one setting. It saves a backup first, reads the setting back, and the radio restarts with it. | PC LINK |
+| `tdh3 settings restore FILE.bin` | Puts every setting from a backup back ([Putting a backup back](#putting-a-backup-back)). | PC LINK |
+| `tdh3 reset` | Every setting back to its default. | PC LINK |
+
+`NAME` is the setting's name as the menu shows it, in any case, with or without its spaces, or its
+menu number. `VALUE` is what the menu shows for it. Put a name or value with a space in quotes:
+
+```bash
+tdh3 settings set POWER HIGH
+tdh3 settings set "SCAN PAUSE" "5 s"
+tdh3 settings set 21 1,3
+tdh3 settings set "CALL ID" N0CALL
+```
+
+The last two set SCAN GROUP (item 21) to groups 1 and 3, and your callsign for CALL ID (`OFF`
+clears it). A value the setting can't take changes nothing and says which values it takes.
+MODE and OFFSET MHz can't be set this way: the radio keeps one for each slot (MODE) or band
+(OFFSET), so change those on the radio itself.
+
+```text
+ 1  SQUELCH      3
+ 2  ATTENUATOR   OFF
+ ...
+ 9  POWER        HIGH
+11  OFFSET MHz   0.60 below 300 MHz, 5.00 from 300 MHz
+...
+```
 
 ## Remote control
 
@@ -185,7 +281,7 @@ options run: tdh3 --help, and tdh3 COMMAND --help.
 
 How the radio connects:
 - REMOTE must be on for every `tdh3 remote` command.
-- PC LINK is needed for `tdh3 channels`, `eeprom`, `settings` and `reset`. To enter it run
+- PC LINK is needed for `tdh3 channels`, `eeprom`, `settings`, `restore` and `reset`. To enter it run
   `tdh3 remote keys MENU 4 6 MENU`, wait a few seconds, and try again if the radio doesn't
   answer at first. While it's in PC LINK, `tdh3 remote` won't answer. Ask me to press V/M
   on the radio to leave it.
@@ -197,16 +293,16 @@ Working the radio:
 - In a menu item: MENU selects it, UP or DOWN changes the value, MENU confirms. Then press
   V/M ONCE to leave the menu. A second V/M switches the slot between frequency and memory mode.
 - `tdh3 remote settings` walks the whole menu and is slow. Use it only when you need every
-  setting; to read one value, open that item by number and read the screen.
+  setting; to read one value, open that item by number and read the screen. In PC LINK,
+  `tdh3 settings show` lists every setting at once.
 
 Safety:
 - The radio refuses to transmit from the computer. Don't try to work around that.
-- Only with my say-so: `tdh3 flash`, `tdh3 update`, `tdh3 reset`, `tdh3 settings restore`,
+- Only with my say-so: `tdh3 flash`, `tdh3 update`, `tdh3 restore`, `tdh3 reset`, `tdh3 settings restore`,
   `tdh3 channels clear`, `import`, `copy` or `lock`, and changing TX BANDS (item 13).
   A flash also needs me to hold PTT.
-- `tdh3 channels set`, `move`, `clear`, `lock`, `unlock` and `copy` save a backup in backups/
-  first. Before anything else that writes to it (`channels import`, `reset`, `settings restore`),
-  run `tdh3 eeprom backup FILE.bin` with a new file name.
+- Every command that writes to the radio saves a backup of it in backups/ first, and prints its
+  name. Tell me that name after any change.
 - Leave the radio as you found it: on the home screen, same channel, same settings.
 ```
 

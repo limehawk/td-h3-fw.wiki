@@ -18,6 +18,7 @@
 | Check the version afterwards | **MENU**, **5** **2** (VERSION) |
 | Back up the radio first | **MENU**, **4** **6** (PC LINK), **MENU**, then `tdh3 eeprom backup my-radio-backup.bin` |
 | Put every setting back to its default | **MENU**, **4** **6** (PC LINK), **MENU**, then `tdh3 reset` ([below](#putting-the-settings-back-to-defaults)) |
+| Put a whole backup back | **MENU**, **4** **6** (PC LINK), **MENU**, then `tdh3 restore my-radio-backup.bin` ([The tdh3 program](The-tdh3-Program#putting-a-backup-back)) |
 | Put my settings back from a backup | **MENU**, **4** **6** (PC LINK), **MENU**, then `tdh3 settings restore my-radio-backup.bin` ([below](#saving-and-restoring-your-settings)) |
 | Copy channels from another radio | [Channels and scanning](Channels-and-Scanning#copy-channels-from-another-radio): `tdh3 channels copy FILE` |
 | Get just the `.bin` files | `tdh3 firmware extract my-folder` saves both builds there |
@@ -225,8 +226,9 @@ save the old settings back).
 
 To empty the channel list too, so the radio starts completely fresh: `tdh3 reset --channels`.
 
-`tdh3 reset` saves no backup. To be able to go back, run `tdh3 eeprom backup my-radio-backup.bin`
-first ([below](#saving-and-restoring-your-settings)).
+`tdh3 reset` saves the whole radio first, in a `backups` folder inside the folder the terminal is
+in, and prints the file's name. To go back, put that file back
+([below](#saving-and-restoring-your-settings)).
 
 ## Saving and restoring your settings
 
@@ -237,8 +239,9 @@ or copy your settings onto a second TD-H3.
    ```bash
    tdh3 eeprom backup my-radio-backup.bin
    ```
-   It says *saved*. The file is in the folder the terminal is in; a file with the same name is
-   replaced, so give each backup its own name. Press **V/M** on the radio when it's done.
+   It says *saved*. The file is in the folder the terminal is in. Give each backup its own name:
+   a file with the same name is never replaced (it says so and saves nothing). Press **V/M** on
+   the radio when it's done.
 2. **Put them back, any time later.** Radio in PC LINK again, then:
    ```bash
    tdh3 settings restore my-radio-backup.bin
@@ -247,8 +250,8 @@ or copy your settings onto a second TD-H3.
    settings from the backup. The last line on the computer says *the radio restarted with them*.
 
 Only the settings come back: the memory channels on the radio stay as they are, and the radio's
-own factory calibration is never written, even when the backup comes from another radio. To copy
-channels back from a backup, use `tdh3 channels copy my-radio-backup.bin`. Everything about backups,
+own factory calibration is never written, even when the backup comes from another radio. To put
+the whole backup back, channels, CALL ID and DTMF codes too, use `tdh3 restore my-radio-backup.bin`. Everything about backups,
 including the ones `tdh3` makes by itself: [The tdh3 program](The-tdh3-Program#backups). The messages and what to do about them are the
 same as for `tdh3 reset` above.
 
