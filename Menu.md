@@ -28,7 +28,7 @@ itself. Opening a tool (a `>` item) quiets the speaker until you're back in the 
 To go straight to an item, type its number from the table below: **1** then **2** opens item 12.
 Items 6-9 open as soon as you type the digit. For items 1-5, type the one digit and wait a second
 (or type **0** first: **0 5** is item 5), because 1-5 can also start a two-digit number. The first
-digit shows up top while the radio waits for the second. A number past 52 gives the "not possible" sound.
+digit shows up top while the radio waits for the second. A number past 54 gives the "not possible" sound.
 
 Items 5-12 (BANDWIDTH to TX TONE) set up frequency mode. When the selected slot is on a memory channel
 their values show **VFO** in front (`VFO LOW`): changing them doesn't change the channel.
@@ -36,7 +36,7 @@ their values show **VFO** in front (`VFO LOW`): changing them doesn't change the
 ![The menu, on SQUELCH](img/menu.png)
 
 1. **The section** you're in: the list is in six (RECEIVE, TRANSMIT, SCAN, TOOLS, DISPLAY & SOUND, SETUP).
-2. **Where you are**: item 1 of 52.
+2. **Where you are**: item 1 of 54.
 3. **A section's heading**, dim, with a dashed line. UP/DOWN step over it; item numbers count only items.
 4. **The selected item**, highlighted.
 5. **Its value.** MENU, then UP/DOWN changes it.
@@ -116,22 +116,24 @@ for the second one; here `2-` after pressing **2**.
 
 | # | Item | What it does |
 |---|---|---|
-| 36 | LIGHT | How long the backlight stays on after a key: 10 s, 30 s (default) or ON (always). It stays on while a signal comes in or you talk. On a dark screen, the first key only lights it (PTT always transmits). When the light goes out, the screen switches off too, to save battery; it comes back with the light, showing what changed meanwhile. How bright it is: BRIGHTNESS. |
-| 37 | BRIGHTNESS | How bright the screen's backlight is: 1 (dimmest) to 10 (brightest, the default); each step up looks about as big as the last. The screen changes as you pick, so you can see it. A lower level saves battery and is easier on your eyes at night. LIGHT still decides how long it stays on. |
-| 38 | THEME | The screen's colours: CLASSIC (default), NIGHT AMBER, GREEN, NIGHT RED (keeps your night vision), POCKET (dark green on pale green, like an old handheld game), NIXIE (warm orange on near-black, like glowing number tubes), E-INK (black on off-white, like an e-reader), FIELD (khaki on olive) or HIGH-VIS (black on bright yellow, easy to read in sunshine). The screen changes as you pick, so you can see it. This manual describes CLASSIC's colours (green while hearing, red while transmitting); every theme has its own shades for those. |
-| 39 | DIGITS | How the big frequency numbers look: ARCADE (default), chunky with a soft shadow; LCD, like a digital clock; or CLASSIC, the plain look from before. With ARCADE and LCD, `VFO` or the memory number moves to the top right of the slot, next to the name. The screen changes as soon as you leave the menu. A computer watching over REMOTE (`tdh3 remote screen`) shows the frequency in the CLASSIC look. |
-| 40 | KEY BEEP | ON (default) or OFF. A soft click on key presses, and the sound at power-on. The radio's other sounds (errors, alerts) play either way. |
-| 41 | KEY LOCK | What holding **\*** locks: KEYS (default), the keypad only, so PTT and side key 1 still transmit; or KEYS+PTT, the keypad and both transmit keys, for a radio in a pocket or bag. The flashlight works either way. The padlock in the status bar is red with KEYS+PTT. |
-| 42 | BELL | OFF (default) or ON. For when you leave the radio listening and step away: when someone talks after the radio has been quiet for 10 seconds or more (no key pressed, no talking, no signal), it plays a short ding-ding and puts a bell at the top of the screen, so you know someone called. The bell, and both status lights blinking amber, stay until you press any key. It doesn't ring while scanning or for a call caught by DUAL WATCH, PRIORITY or WX ALERT, and not with the squelch held open (squelch 0 or monitor). |
-| 43 | WX ALERT | NOAA channel to watch for the weather alert tone: checked every 5 s, also at squelch 0, with monitor on and from the FM radio. OFF (default) or 162.400-162.550. When the alert sounds, both status lights blink amber until you press a key. In weather mode (hold **#**) it listens for the alert tone all the time, and the alarm sounds once for each alert, so a key silences it even while the tone goes on. |
-| 44 | AUTO OFF | Put the radio to sleep after 30, 60 or 120 minutes with no key pressed, no signal heard and no scan running: the receiver, screen, backlight and flashlight go off. Any key wakes it (that key does nothing else). While it sleeps it hears nothing: no dual watch, priority or weather alert. The power switch is the volume knob, so this is the "off" a forgotten radio gets. OFF by default. |
-| 45 | BATT SAVE | While nothing is heard, the receiver naps between quick listens: OFF, SHORT, MIDDLE or LONG naps (0.12, 0.24, 0.48 s). Longer naps mean a longer battery but a slower catch: the first word of a call can be clipped. Starts at MIDDLE: about 5 days on a charge. |
+| 36 | LIGHT | How long the backlight stays on after a key: 10 s, 30 s (default) or ON (always). It stays on while a signal comes in or you talk. Then the screen dims for DIM's time before it goes dark. On a dark screen, the first key only lights it (PTT always transmits). When the light goes out, the screen switches off too, to save battery; it comes back with the light, showing what changed meanwhile. How bright it is: BRIGHTNESS. |
+| 37 | DIM | How long the screen stays dim once LIGHT's time is up, before it goes dark: 10 s (default), 30 s, 1 min, STAY (dim until a key, a call or your own talking lights it up again; it never goes dark) or OFF (straight from lit to dark). Dim is BRIGHTNESS level 1, and the keypad light dims with it (KEY LIGHT, item 39, sets how). Keys work as usual on a dim screen. With LIGHT on ON the screen never dims, so DIM does nothing. STAY keeps the backlight on low all the time, so the battery runs down faster than when the screen goes dark. |
+| 38 | BRIGHTNESS | How bright the screen's backlight is: 1 (dimmest) to 10 (brightest, the default); each step up looks about as big as the last. The screen changes as you pick, so you can see it. A lower level saves battery and is easier on your eyes at night. LIGHT still decides how long it stays on. |
+| 39 | KEY LIGHT | The light behind the keypad: FULL (default) follows the screen: full while it is lit, low while it is dim, off when it goes dark. LOW keeps it low the whole time the screen is on, for night use. OFF never lights it. Any key still lights the screen as usual. |
+| 40 | THEME | The screen's colours: CLASSIC (default), NIGHT AMBER, GREEN, NIGHT RED (keeps your night vision), POCKET (dark green on pale green, like an old handheld game), NIXIE (warm orange on near-black, like glowing number tubes), E-INK (black on off-white, like an e-reader), FIELD (khaki on olive) or HIGH-VIS (black on bright yellow, easy to read in sunshine). The screen changes as you pick, so you can see it. This manual describes CLASSIC's colours (green while hearing, red while transmitting); every theme has its own shades for those. |
+| 41 | DIGITS | How the big frequency numbers look: ARCADE (default), chunky with a soft shadow; LCD, like a digital clock; or CLASSIC, the plain look from before. With ARCADE and LCD, `VFO` or the memory number moves to the top right of the slot, next to the name. The screen changes as soon as you leave the menu. A computer watching over REMOTE (`tdh3 remote screen`) shows the frequency in the CLASSIC look. |
+| 42 | KEY BEEP | ON (default) or OFF. A soft click on key presses, and the sound at power-on. The radio's other sounds (errors, alerts) play either way. |
+| 43 | KEY LOCK | What holding **\*** locks: KEYS (default), the keypad only, so PTT and side key 1 still transmit; or KEYS+PTT, the keypad and both transmit keys, for a radio in a pocket or bag. The flashlight works either way. The padlock in the status bar is red with KEYS+PTT. |
+| 44 | BELL | OFF (default) or ON. For when you leave the radio listening and step away: when someone talks after the radio has been quiet for 10 seconds or more (no key pressed, no talking, no signal), it plays a short ding-ding and puts a bell at the top of the screen, so you know someone called. The bell, and both status lights blinking amber, stay until you press any key. It doesn't ring while scanning or for a call caught by DUAL WATCH, PRIORITY or WX ALERT, and not with the squelch held open (squelch 0 or monitor). |
+| 45 | WX ALERT | NOAA channel to watch for the weather alert tone: checked every 5 s, also at squelch 0, with monitor on and from the FM radio. OFF (default) or 162.400-162.550. When the alert sounds, both status lights blink amber until you press a key. In weather mode (hold **#**) it listens for the alert tone all the time, and the alarm sounds once for each alert, so a key silences it even while the tone goes on. |
+| 46 | AUTO OFF | Put the radio to sleep after 30, 60 or 120 minutes with no key pressed, no signal heard and no scan running: the receiver, screen, backlight and flashlight go off. Any key wakes it (that key does nothing else). While it sleeps it hears nothing: no dual watch, priority or weather alert. The power switch is the volume knob, so this is the "off" a forgotten radio gets. OFF by default. |
+| 47 | BATT SAVE | While nothing is heard, the receiver naps between quick listens: OFF, SHORT, MIDDLE or LONG naps (0.12, 0.24, 0.48 s). Longer naps mean a longer battery but a slower catch: the first word of a call can be clipped. Starts at MIDDLE: about 5 days on a charge. |
 
-THEME (item 38), row by row: CLASSIC, NIGHT AMBER, GREEN; NIGHT RED, POCKET, NIXIE; E-INK, FIELD, HIGH-VIS.
+THEME (item 40), row by row: CLASSIC, NIGHT AMBER, GREEN; NIGHT RED, POCKET, NIXIE; E-INK, FIELD, HIGH-VIS.
 
 ![The nine themes](img/themes.png)
 
-DIGITS (item 39), left to right: ARCADE, LCD, CLASSIC.
+DIGITS (item 41), left to right: ARCADE, LCD, CLASSIC.
 
 ![The three DIGITS looks](img/digits.png)
 
@@ -139,12 +141,12 @@ DIGITS (item 39), left to right: ARCADE, LCD, CLASSIC.
 
 | # | Item | What it does |
 |---|---|---|
-| 46 | PC LINK | Hand the radio to a computer (CHIRP, `tdh3`), over the USB-C cable, or over Bluetooth too when BLUETOOTH is on. The screen says *waiting for computer*; **V/M** leaves. The backlight goes out after the LIGHT time (any key lights it again), and after 10 minutes with nothing from the computer the radio goes back to listening by itself. See [Channels and scanning](Channels-and-Scanning#loading-your-channel-list), and [Updating](Updating#saving-and-restoring-your-settings) for backing up and restoring settings. |
-| 47 | REMOTE | Let a computer see the screen and press keys (never transmit), or wait for something to happen: `tdh3 remote wait "squelch open"` returns when someone talks on the frequency. Off by default. |
-| 48 | BLUETOOTH | OFF (default) or ON: the Bluetooth module, for programming from a phone. The Bluetooth sign shows in the status bar while it's on. |
-| 49 | FREQ CAL | Fine frequency correction, -10.0 to +10.0 ppm in 0.1 steps. Leave at +0.0 unless you've measured an error. |
-| 50 | METER CAL | Signal meter correction, -40 to +40 dB (default +0). |
-| 51 | BATT CAL | Battery voltage correction, -1.00 to +1.00 V in 0.02 V steps (default +0.00). |
-| 52 | VERSION | Firmware version, for example `0.55.2`. Nothing to change. |
+| 48 | PC LINK | Hand the radio to a computer (CHIRP, `tdh3`), over the USB-C cable, or over Bluetooth too when BLUETOOTH is on. The screen says *waiting for computer*; **V/M** leaves. The backlight goes out after the LIGHT time (any key lights it again), and after 10 minutes with nothing from the computer the radio goes back to listening by itself. See [Channels and scanning](Channels-and-Scanning#loading-your-channel-list), and [Updating](Updating#saving-and-restoring-your-settings) for backing up and restoring settings. |
+| 49 | REMOTE | Let a computer see the screen and press keys (never transmit), or wait for something to happen: `tdh3 remote wait "squelch open"` returns when someone talks on the frequency. Off by default. |
+| 50 | BLUETOOTH | OFF (default) or ON: the Bluetooth module, for programming from a phone. The Bluetooth sign shows in the status bar while it's on. |
+| 51 | FREQ CAL | Fine frequency correction, -10.0 to +10.0 ppm in 0.1 steps. Leave at +0.0 unless you've measured an error. |
+| 52 | METER CAL | Signal meter correction, -40 to +40 dB (default +0). |
+| 53 | BATT CAL | Battery voltage correction, -1.00 to +1.00 V in 0.02 V steps (default +0.00). |
+| 54 | VERSION | Firmware version, for example `0.55.2`. Nothing to change. |
 
 ![The VERSION item](img/version.png)
